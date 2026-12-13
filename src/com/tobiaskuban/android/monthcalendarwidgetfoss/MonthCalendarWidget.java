@@ -48,6 +48,12 @@ public class MonthCalendarWidget extends AppWidgetProvider {
     private static final String PREF_MONTH = "month";
     private static final String PREF_YEAR = "year";
 
+    // Couleurs des colonnes du week-end
+    private static final int SATURDAY_IN_MONTH = 0xFF2C3640;
+    private static final int SATURDAY_OTHER_MONTH = 0xFF091523;
+    private static final int SUNDAY_IN_MONTH = 0xFF432726;
+    private static final int SUNDAY_OTHER_MONTH = 0xFF240807;
+
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         super.onUpdate(context, appWidgetManager, appWidgetIds);
@@ -194,12 +200,16 @@ public class MonthCalendarWidget extends AppWidgetProvider {
         for (int day = Calendar.MONDAY; day <=  Calendar.SATURDAY; day++) {                     /*for (int day = Calendar.SUNDAY; day <= Calendar.SATURDAY; day++) {*/
             RemoteViews dayRv = new RemoteViews(context.getPackageName(), R.layout.cell_header);
             dayRv.setTextViewText(android.R.id.text1, weekdays[day]);
+            if (day == Calendar.SATURDAY) {
+                dayRv.setInt(android.R.id.text1, "setBackgroundColor", SATURDAY_IN_MONTH);
+            }
             headerRowRv.addView(R.id.row_container, dayRv);
         }
         /* add the missing Sunday */
         for (int day = Calendar.SUNDAY; day <=  Calendar.SUNDAY; day++) {                     /*for (int day = Calendar.SUNDAY; day <= Calendar.SATURDAY; day++) {*/
             RemoteViews dayRv = new RemoteViews(context.getPackageName(), R.layout.cell_header);
             dayRv.setTextViewText(android.R.id.text1, weekdays[day]);
+            dayRv.setInt(android.R.id.text1, "setBackgroundColor", SUNDAY_IN_MONTH);
             headerRowRv.addView(R.id.row_container, dayRv);
         }
         rv.addView(R.id.calendar, headerRowRv);
@@ -221,6 +231,15 @@ public class MonthCalendarWidget extends AppWidgetProvider {
                 RemoteViews cellRv = new RemoteViews(context.getPackageName(), cellLayoutResId);
                 cellRv.setTextViewText(android.R.id.text1,
                         Integer.toString(cal.get(Calendar.DAY_OF_MONTH)));
+                // Colorer le week-end (la case d'aujourd'hui reste blanche)
+                int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK);
+                if (!isToday && dayOfWeek == Calendar.SATURDAY) {
+                    cellRv.setInt(android.R.id.text1, "setBackgroundColor",
+                            inMonth ? SATURDAY_IN_MONTH : SATURDAY_OTHER_MONTH);
+                } else if (!isToday && dayOfWeek == Calendar.SUNDAY) {
+                    cellRv.setInt(android.R.id.text1, "setBackgroundColor",
+                            inMonth ? SUNDAY_IN_MONTH : SUNDAY_OTHER_MONTH);
+                }
                 if (isFirstOfMonth) {
                     cellRv.setTextViewText(R.id.month_label, DateFormat.format("MMM", cal));
                 }
