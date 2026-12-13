@@ -19,7 +19,13 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@drawable/widget_background"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp"
+    android:clipToPadding="false">
 
     <!-- 8 -->  <!-- was -12dp, added layout_marginTop -->
     <LinearLayout
