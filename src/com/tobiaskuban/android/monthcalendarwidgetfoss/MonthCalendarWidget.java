@@ -165,6 +165,8 @@ public class MonthCalendarWidget extends AppWidgetProvider {
 
         cal.set(Calendar.DAY_OF_MONTH, 1);
         int monthStartDayOfWeek = cal.get(Calendar.DAY_OF_WEEK);
+        // N'afficher que les semaines contenant au moins un jour du mois
+        numWeeks = ((monthStartDayOfWeek + 5) % 7 + cal.getActualMaximum(Calendar.DAY_OF_MONTH) + 6) / 7;
         if (monthStartDayOfWeek == 1) {
             cal.add(Calendar.DAY_OF_MONTH, 1 - monthStartDayOfWeek-6);  /* added -6 to make Monday the first day of week if the first day of a month is a Sunday */
         }
