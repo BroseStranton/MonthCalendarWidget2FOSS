@@ -20,12 +20,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/widget_background"
-    android:paddingTop="8dp"
-    android:paddingBottom="4dp"
-    android:paddingLeft="4dp"
-    android:paddingRight="4dp"
-    android:clipToPadding="false">
+    android:background="@drawable/widget_background">
 
     <!-- 8 -->  <!-- was -12dp, added layout_marginTop -->
     <LinearLayout
@@ -49,12 +44,19 @@
             android:id="@+id/month_label"
             style="?android:borderlessButtonStyle"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:fontFamily="sans-serif-condensed"
             android:gravity="center"
             android:textColor="@color/foreground_full"
-            android:textSize="20sp" /> <!-- 28 -->
+            android:textSize="20sp"
+            android:maxLines="1"
+            android:paddingLeft="0dp"
+            android:paddingRight="0dp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeMaxTextSize="20sp"
+            android:autoSizeStepGranularity="1sp" />
 
         <!-- 56 -->
         <ImageButton
